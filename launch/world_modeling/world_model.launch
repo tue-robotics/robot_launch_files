@@ -14,6 +14,9 @@
     <node name="ed" pkg="ed" type="ed" output="log" machine="$(arg machine)" />
 
     <!-- Configure world model -->
-    <node name="ed_configure" pkg="ed" type="configure" args="$(env ROBOT_BRINGUP_PATH)/parameters/$(arg config)" output="log" machine="$(arg machine)"/>
+    <!-- Writes the translation of detector labels into the object list of ROBOT_ENV, which the rgbd plugin reads,
+         and then configures ED. If the map cannot be made, ED is configured anyway and uses the model's labels. -->
+    <node name="ed_configure" pkg="robocup_knowledge" type="detector_label_map" output="log" machine="$(arg machine)"
+          args="--out $(env HOME)/.ros/detector_label_map.yaml -- rosrun ed configure $(env ROBOT_BRINGUP_PATH)/parameters/$(arg config)"/>
 
 </launch>
