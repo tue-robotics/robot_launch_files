@@ -7,8 +7,17 @@
 
     <arg name="robot_real" value="$(optenv ROBOT_REAL false)" />
 
+    <!-- Simulation only, off by default: SIM_TRUE_POSE=true replaces the world model's localization by the simulator's
+         true pose (script/sim_true_pose_localization.py), for simulation tests that are not about localization. The
+         robot's bringup provides world_modeling/world_model_true_pose.yaml: its world model without the localization
+         plugin. Ignored on the real robot. -->
+    <arg name="sim_true_pose" value="$(eval optenv('SIM_TRUE_POSE', 'false') == 'true' and optenv('ROBOT_REAL', 'false') != 'true')" />
+
     <arg name="robot_env" default="$(optenv ROBOT_ENV robotics_testlabs)" />
-    <arg name="config" default="world_modeling/world_model.yaml"/>
+    <arg name="config" default="$(eval 'world_modeling/world_model_true_pose.yaml' if arg('sim_true_pose') else 'world_modeling/world_model.yaml')"/>
+
+    <node if="$(arg sim_true_pose)" name="sim_true_pose_localization" pkg="robot_launch_files"
+          type="sim_true_pose_localization.py" output="log" machine="$(arg machine)" />
 
     <!-- World model -->
     <node name="ed" pkg="ed" type="ed" output="log" machine="$(arg machine)" />
