@@ -46,7 +46,11 @@
             </node>
         </group>
         <group unless="$(arg robot_real)">
-            <node name="people_recognition_3d_node" pkg="people_recognition_3d" type="dummy_people_recognition_3d_node.py" output="log" machine="$(arg machine)" />
+            <node name="people_recognition_3d_node" pkg="people_recognition_3d" type="dummy_people_recognition_3d_node.py" output="log" machine="$(arg machine)" >
+                <!-- People at fixed places in the simulated world, if the robot's bringup has a list for this world;
+                     without one the node reports random people, as before -->
+                <param name="world_people_file" value="$(env ROBOT_BRINGUP_PATH)/parameters/simulator/worlds/$(arg robot_env)/people.yaml" />
+            </node>
         </group>
 
         <!-- People recognition 2D-->
