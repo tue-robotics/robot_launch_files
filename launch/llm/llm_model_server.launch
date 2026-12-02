@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+The model server (llama_server_ros: llama.cpp's llama-server) that answers the planner and the VLM tools through
+llm_client. It keeps its model loaded on the GPU; the model and the options are the bringup's
+parameters/llm/llm_model_server.yaml, and LLAMA_SERVER_ROS_MODEL picks another downloaded model.
+
+Start it on this machine, e.g. in simulation: roslaunch robot_launch_files llm_model_server.launch
+Check it: rosrun llama_server_ros check_model_server (its wait option waits while the model loads)
+-->
+<launch>
+
+    <!-- Get the machine file -->
+    <arg name="machine" default="localhost"/>
+    <include file="$(env ROBOT_BRINGUP_PATH)/machines/$(arg machine).machine" />
+
+    <arg name="config" default="$(env ROBOT_BRINGUP_PATH)/parameters/llm/llm_model_server.yaml" />
+
+    <node pkg="llama_server_ros" type="start_llama_server" name="llm_model_server" machine="$(arg machine)"
+          args="--config $(arg config)" output="screen" respawn="true" respawn_delay="10" />
+
+</launch>
