@@ -47,9 +47,9 @@
         </group>
         <group unless="$(arg robot_real)">
             <node name="people_recognition_3d_node" pkg="people_recognition_3d" type="dummy_people_recognition_3d_node.py" output="log" machine="$(arg machine)" >
-                <!-- People at fixed places in the simulated world, if the robot's bringup has a list for this world;
-                     without one the node reports random people, as before -->
-                <param name="world_people_file" value="$(env ROBOT_BRINGUP_PATH)/parameters/simulator/worlds/$(arg robot_env)/people.yaml" />
+                <!-- The people of the simulated world: its person models, marked with how the people pipeline sees
+                     them in the world's objects file; a world without any gets random people, as before -->
+                <param name="world_objects_file" value="$(env ROBOT_BRINGUP_PATH)/parameters/simulator/worlds/$(arg robot_env)/objects_sdf.yaml" />
             </node>
         </group>
 
