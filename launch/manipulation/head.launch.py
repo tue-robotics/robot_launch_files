@@ -1,6 +1,7 @@
 from launch import LaunchDescription
 from launch.substitutions import EnvironmentVariable, PathJoinSubstitution
-from launch_ros.actions import Node
+from launch_ros.actions import ComposableNodeContainer, Node
+from launch_ros.descriptions import ComposableNode
 from launch_ros.parameter_descriptions import ParameterFile
 
 
@@ -11,19 +12,29 @@ def generate_launch_description() -> LaunchDescription:
     )
 
     # HEAD REF SERVER
-    head_ref = Node(
-        package="head_ref",
-        executable="head_ref",
-        name="head_ref",
+    head_ref = ComposableNodeContainer(
+        name="head_ref_container",
+        namespace="",
+        package="rclcpp_components",
+        executable="component_container",
         output="log",
-        parameters=[
-            ParameterFile(PathJoinSubstitution([manipulation_parameters, "head_server.yaml"]), allow_substs=True)
-        ],
-        remappings=[
-            ("/neck/references", "neck/references"),
-            ("/neck/measurements", "neck/measurements"),
-            ("pan_controller/command", "neck_pan/command"),
-            ("tilt_controller/command", "neck_tilt/command"),
+        composable_node_descriptions=[
+            ComposableNode(
+                package="head_ref",
+                plugin="head_ref::HeadReference",
+                name="head_ref",
+                parameters=[
+                    ParameterFile(
+                        PathJoinSubstitution([manipulation_parameters, "head_server.yaml"]), allow_substs=True
+                    )
+                ],
+                remappings=[
+                    ("/neck/references", "neck/references"),
+                    ("/neck/measurements", "neck/measurements"),
+                    ("pan_controller/command", "neck_pan/command"),
+                    ("tilt_controller/command", "neck_tilt/command"),
+                ],
+            ),
         ],
     )
 
