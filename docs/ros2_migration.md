@@ -148,7 +148,6 @@ the replacement where a ROS 2 native one exists.
 - `fast_simulator_data`
 - `gmapping`
 - `handle_locator`
-- `head_ref`
 - `hmi`
 - `image_recognition_age_gender`
 - `image_recognition_color_extractor`
