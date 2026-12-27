@@ -32,7 +32,7 @@ camera, laser or arm.
 | Parameter file (relative to `$ROBOT_BRINGUP_PATH/parameters`) | Change |
 | --- | --- |
 | `diagnostics/aggegrator.yaml` | wrap only |
-| `diagnostics/node_alive_neglect_nodes.yaml` | wrap only |
+| `diagnostics/node_alive_neglect_nodes.yaml` | wrap **and** rename `node_alive/neglect_nodes` to `neglect_nodes` |
 | `essentials/robot_state_publisher.yaml` | wrap only |
 | `hardware/actuators/dynamixel_joint_controllers.yaml` | wrap only |
 | `hardware/managers/battery_parameters.yaml` | wrap only |
@@ -157,7 +157,6 @@ the replacement where a ROS 2 native one exists.
 - `laser_filters`
 - `map_server`
 - `multirobot_communication`
-- `node_alive`
 - `people_recognition_2d`
 - `people_recognition_3d`
 - `picaso_4d_systems`
